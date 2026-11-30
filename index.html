@@ -3,102 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un arcade de comedia romántica sobre banderas rojas, amistades y el derecho a elegir tu final.">
-  <title>¡Huye, amiga, huye!</title>
-  <style>
-    :root { color-scheme: light; --ink: #331a32; --pink: #9c275e; --cream: #fff5f0; --mint: #b6e9d8; --edge: #e5bbd0; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
-    a { color: var(--pink); text-underline-offset: .22em; }
-    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
-    .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
-    header { border-bottom: 1px solid var(--edge); }
-    nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1.5rem; padding-block: 1rem; }
-    nav strong { color: var(--pink); }
-    nav div { display: flex; gap: 1.25rem; }
-    .hero { background: radial-gradient(ellipse at 85% 20%, #e9dfff, transparent 55%), #ffe3ee; border-bottom: 1px solid var(--edge); }
-    .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
-    h1, h2, h3 { line-height: 1.05; margin: 0; }
-    h1, h2 { font-family: Georgia, serif; }
-    h1 { font-size: clamp(3.4rem, 7.7vw, 7.5rem); letter-spacing: -.065em; }
-    h1 span { color: var(--pink); display: block; }
-    h2 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.04em; }
-    .genre { display: inline-block; color: var(--pink); font-weight: 750; margin: 0 0 1rem; }
-    .pitch { font-size: 1.15rem; max-width: 37ch; }
-    .play { display: inline-block; min-width: min(100%, 15rem); margin-top: .45rem; padding: .7rem 1.65rem; border: 2px solid var(--ink); border-radius: .65rem; background: var(--mint); box-shadow: 5px 5px var(--ink); color: var(--ink); text-align: center; text-decoration: none; font-weight: 900; font-size: 1.65rem; }
-    .play:hover { background: #d5f5e9; box-shadow: 3px 3px var(--ink); }
-    .controls { margin: 1.2rem 0 0; font-size: .95rem; }
-    figure { margin: 0; background: #fff9fd; padding: .7rem; border: 2px solid var(--ink); border-radius: 1rem; box-shadow: 8px 8px var(--ink); }
-    figure img { display: block; width: 100%; height: auto; border-radius: .45rem; image-rendering: pixelated; }
-    figcaption { padding: .6rem .25rem 0; }
-    section { padding-block: clamp(2.65rem, 6vw, 5rem); }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.65rem; }
-    article { border: 1px solid var(--edge); border-radius: .8rem; background: #fff9fd; padding: 1.2rem; }
-    article p { margin-bottom: 0; }
-    .purpose { background: #e0f4ea; }
-    .purpose p { max-width: 65ch; margin-bottom: 0; }
-    .legal { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .legal ul { padding-inline-start: 1.25rem; }
-    @media (max-width: 46rem) {
-      .hero .wrap, .features, .legal { grid-template-columns: 1fr; }
-      .hero .wrap { gap: 2rem; }
-      figure { max-width: 34rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <meta name="description" content="Cinco jardines, tres malas citas y un final que tú eliges. Juega ¡Huye, amiga, huye! en tu navegador.">
+  <title>¡Huye, amiga, huye! · Diario de una huida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./portada.css">
 </head>
 <body>
-  <header>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
     <nav class="wrap" aria-label="Navegación principal">
-      <strong>¡Huye, amiga, huye!</strong>
-      <div><a href="#mecanicas">Cómo se juega</a><a href="#creditos">Créditos</a></div>
+      <a class="brand" href="#contenido">♥ &nbsp; Huye, amiga, huye</a>
+      <div class="nav-links">
+        <a href="#tablero">Tablero</a><a href="#rutas">Rutas</a><a href="#musica">Música</a>
+      </div>
+      <a class="button small" href="./juego/">JUGAR</a>
     </nav>
   </header>
-  <main>
-    <div class="hero">
-      <div class="wrap">
-        <div>
-          <p class="genre">Arcade de comedia romántica</p>
-          <h1>¡Huye, amiga, <span>huye!</span></h1>
-          <p class="pitch">Tras una fiesta universitaria, atraviesa cinco jardines, esquiva banderas rojas y llama a tus amistades cuando tu cita insiste en alcanzarte.</p>
-          <a class="play" href="./juego/">JUGAR</a>
-          <p class="controls">Flechas o WASD en PC · Controles táctiles en móvil</p>
+  <main id="contenido">
+    <section class="hero wrap" aria-labelledby="titulo">
+      <div class="intro">
+        <p class="eyebrow">Diario de una huida · Arcade narrativo</p>
+        <h1 id="titulo">¡Huye, amiga,<br><em>huye!</em></h1>
+        <p class="logline">Tras una fiesta universitaria, cruza cinco jardines, esquiva banderas rojas y pide ayuda a tus amistades cuando la cita que dejaste atrás insiste en alcanzarte.</p>
+        <div class="actions"><a class="button play" href="./juego/">JUGAR <span aria-hidden="true">♥</span></a><a class="listen" href="#musica">Escuchar el álbum</a></div>
+      </div>
+      <figure class="sleeve">
+        <div class="vinyl" aria-hidden="true"><span>♥</span></div>
+        <div class="cover">
+          <p>Recuerdos de una noche</p>
+          <img src="./pixel-preview.png" alt="Personajes del prototipo dibujados en pixel art">
+          <figcaption>La fiesta se acabó.<br><em>La noche todavía no.</em></figcaption>
         </div>
-        <figure>
-          <img src="./pixel-preview.png" alt="Personajes y elementos del juego en pixel art">
-          <figcaption>Arte del prototipo</figcaption>
-        </figure>
+      </figure>
+    </section>
+
+    <div class="ribbon"><div class="wrap"><span>♥</span> Historias ramificadas <span>✦</span> Pixel art <span>♥</span> Modo Infinito <span>✦</span> Teclado y móvil <span>♥</span></div></div>
+
+    <section id="tablero" class="wrap section">
+      <div class="heading"><p class="eyebrow">El tablero de la noche</p><h2>Cosas que guardé<br><em>al volver a casa.</em></h2></div>
+      <div class="pins">
+        <article class="pin mint"><span class="symbol" aria-hidden="true">♥</span><h3>Corazones en el jardín</h3><p>Reúne todos los corazones de la etapa antes de cruzar el portón. En Historia pasas de cuatro en el primer jardín a ocho en el último.</p></article>
+        <article class="pin pink"><span class="symbol" aria-hidden="true">⚑</span><h3>Recortes de banderas rojas</h3><p>Las banderas salen desde los bordes y te ralentizan si te alcanzan. Mira hacia dónde van antes de cambiar de corredor.</p></article>
+        <article class="pin lavender"><span class="symbol" aria-hidden="true">✿</span><h3>La llamada al grupo</h3><p>Sami, Paul y Ali pueden rescatarte una vez cada quien. Pide ayuda cerca de un perseguidor o guarda el rescate para cuando te atrapen.</p></article>
+        <article class="pin cream"><span class="symbol" aria-hidden="true">∞</span><h3>Otra vuelta</h3><p>En Modo Infinito, cada portón abre un jardín más. Tu mejor etapa queda guardada en este navegador.</p></article>
+        <article class="pin cream"><span class="symbol" aria-hidden="true">✧</span><h3>Un look para salir</h3><p>Personaliza el nombre, el cabello, los ojos y la ropa de la protagonista antes de elegir tu historia.</p></article>
+        <article class="pin mint"><span class="symbol" aria-hidden="true">☾</span><h3>Una última decisión</h3><p>Al salir del quinto jardín, puedes cerrar la historia o jugar tres rondas extra. Cada ruta tiene su propio epílogo.</p></article>
       </div>
+    </section>
+
+    <div class="tracks">
+      <section id="rutas" class="wrap section">
+        <div class="heading"><p class="eyebrow">Lista de pistas · Modo Historia</p><h2>Tres citas.<br><em>Tres formas de irte.</em></h2><p>Abre cada pista para conocer la historia antes de elegir una ruta.</p></div>
+        <div class="tracklist">
+          <details><summary><span class="track-no">01</span><span><strong>Alex</strong><small>La cuenta nunca termina</small></span></summary><p>Prometía invitarte y tú acababas pagando. Su historia pregunta qué pasa cuando sostienes sola el esfuerzo de una relación.</p></details>
+          <details><summary><span class="track-no">02</span><span><strong>Nico</strong><small>Tres citas pendientes</small></span></summary><p>Te pedía tiempo y cancelaba planes. Entre promesas y conversaciones a medias, su ruta gira alrededor de lo que decides seguir esperando.</p></details>
+          <details><summary><span class="track-no">03</span><span><strong>Martín</strong><small>Tres vueltas de más</small></span></summary><p>En el jardín patrulla en moto. A veces te ayuda a salir del apuro y otras veces te ralentiza. Su historia pone a prueba cuánto respeta lo que le pides tomar en serio.</p></details>
+        </div>
+      </section>
     </div>
-    <section class="wrap" id="mecanicas">
-      <h2>Encuentra la salida</h2>
-      <div class="features">
-        <article><h3>Cinco jardines</h3><p>Recoge todos los corazones para abrir el portón. Cambia de ruta cuando se te acerque un perseguidor.</p></article>
-        <article><h3>Tres historias</h3><p>Elige la ruta de Alex, Nico o Martín y decide si quieres cerrar la historia o jugar rondas extra.</p></article>
-        <article><h3>Modo Infinito</h3><p>Llega lo más lejos que puedas y supera tu récord guardado en el navegador.</p></article>
-      </div>
+
+    <section id="jardines" class="wrap section gardens">
+      <div class="heading"><p class="eyebrow">El camino de vuelta</p><h2>Cinco jardines <em>hasta casa.</em></h2></div>
+      <ol>
+        <li><strong>El primer visto</strong><span>4 corazones. Ubica el portón y aprende a rodear las jardineras.</span></li>
+        <li><strong>El jardín del casi algo</strong><span>5 corazones. Sal del camino más corto para recogerlos todos.</span></li>
+        <li><strong>La universidad de las indirectas</strong><span>6 corazones. Cambia de corredor cuando te corten el paso.</span></li>
+        <li><strong>El laberinto de los límites</strong><span>7 corazones. Anticipa las banderas y decide cuándo gastar un rescate.</span></li>
+        <li><strong>Mi paz primero</strong><span>8 corazones. Cruza el último portón y elige cómo cerrar la noche.</span></li>
+      </ol>
     </section>
-    <section class="purpose">
-      <div class="wrap">
-        <h2>¿Cuándo pides ayuda?</h2>
-        <p>Las banderas rojas te obligan a cambiar de rumbo. Cada amistad puede rescatarte una vez, así que decides cuándo seguir por tu cuenta y cuándo pedir apoyo. Al final de la ruta, tú eliges si cierras la relación o le das otra oportunidad. Las decisiones de juego dan pie a hablar de señales de alerta, redes de apoyo y límites personales.</p>
-      </div>
+
+    <section id="musica" class="wrap section music">
+      <div class="heading"><p class="eyebrow">Para escuchar después de la fiesta</p><h2>El álbum que<br><em>inspiró la portada.</em></h2><p><cite>you seem pretty sad for a girl so in love</cite>, de Olivia Rodrigo, acompaña el paso de la ilusión de una cita al momento de decidir que te quieres ir.</p><p>Pulsa reproducir para escuchar mientras recorres el tablero. Spotify puede ofrecer adelantos según tu sesión y disponibilidad.</p><a class="listen" href="https://open.spotify.com/album/18qJgKH8dyYe2RRp6TbnNY">Abrir el álbum en Spotify</a></div>
+      <iframe title="Reproductor del álbum de Olivia Rodrigo en Spotify" src="https://open.spotify.com/embed/album/18qJgKH8dyYe2RRp6TbnNY" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </section>
-    <section class="wrap legal" aria-label="Información de contenido y créditos">
-      <div>
-        <h2>Clasificación creativa</h2>
-        <p><strong>13+ · A esquivar banderas rojas.</strong> Propuesta del taller sin certificación oficial. Incluye persecución caricaturesca y presión en relaciones ficticias.</p>
-      </div>
-      <div id="creditos">
-        <h2>Muro de Honor</h2>
-        <ul>
-          <li>Diseño, narrativa, programación y arte del prototipo por Isabella Sarahy Hernández Quintana.</li>
-          <li>Motor <a href="https://github.com/phaserjs/phaser/blob/v3.90.0/LICENSE.md">Phaser 3.90 · licencia MIT</a>.</li>
-          <li>Esta versión no incluye música ni efectos sonoros.</li>
-        </ul>
+
+    <section class="letter">
+      <div class="wrap section">
+        <p class="eyebrow">Una nota para después</p>
+        <h2>Mi paz <em>primero.</em></h2>
+        <p>Las banderas rojas cambian tu recorrido en el jardín. Los rescates convierten pedir ayuda en una decisión que tomas bajo presión. Y, al final, tú decides si quieres volver. Esas tres acciones dan pie a hablar de señales de alerta, redes de apoyo y límites personales.</p>
+        <a class="button play" href="./juego/">JUGAR <span aria-hidden="true">♥</span></a>
+        <p class="controls">Muévete con flechas, WASD o el joystick táctil. Pide rescate con 1, 2 y 3 o con los botones de Sami, Paul y Ali.</p>
       </div>
     </section>
   </main>
+  <footer id="creditos">
+    <div class="wrap footer">
+      <section><h2>Muro de Honor</h2><p>Diseño, narrativa, programación y arte del prototipo por Isabella Sarahy Hernández Quintana.</p><p>Motor <a href="https://github.com/phaserjs/phaser/blob/v3.90.0/LICENSE.md">Phaser 3.90 · licencia MIT</a>.</p><p>La música de la portada se reproduce mediante Spotify. El prototipo de Phaser todavía no incluye música ni efectos sonoros.</p></section>
+      <section><h2>Clasificación creativa</h2><p><strong>13+ · A esquivar banderas rojas.</strong> Propuesta para el taller, sin certificación oficial. Incluye persecución caricaturesca y presión en relaciones ficticias.</p></section>
+    </div>
+  </footer>
 </body>
 </html>
