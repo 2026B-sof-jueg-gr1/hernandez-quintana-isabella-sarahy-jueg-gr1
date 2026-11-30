@@ -20,7 +20,7 @@ const Personalizacion=(()=>{
     const form=dialog.querySelector('form'),nombre=form.elements.namedItem('nombre');
     const tecladoAntes=s.input.keyboard.enabled;
     const capturasAntes=s.input.keyboard.manager.captures.slice();
-    s.input.keyboard.enabled=false;s.input.keyboard.removeAllCaptures();
+    s.input.keyboard.enabled=false;s.input.keyboard.clearCaptures();
     nombre.value=actual.nombre;
     for(const grupo of ['cabello','ojos','ropa'])form.elements.namedItem(grupo).value=actual[grupo];
     function leer(){return validar({nombre:nombre.value,cabello:form.elements.namedItem('cabello').value,ojos:form.elements.namedItem('ojos').value,ropa:form.elements.namedItem('ropa').value});}

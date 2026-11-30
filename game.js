@@ -37,6 +37,7 @@ const INTRO=[
 ];
 
 let citaElegida=null;
+let postgameActivo=false;
 let protagonista=Personalizacion.cargar();
 
 let recordHistoria=0,recordInfinito=0;
@@ -47,7 +48,7 @@ try{recordHistoria=Number(localStorage.getItem('huye_historia_tiempo')||0);recor
 // Esto elimina el zoom progresivo que producía la combinación FIT + redimensionado CSS.
 const configuracion={type:Phaser.AUTO,width:W,height:H,parent:'game',backgroundColor:'#fff1f8',
   physics:{default:'arcade',arcade:{debug:false}},
-  scale:{mode:Phaser.Scale.NONE},pixelArt:true,roundPixels:true,
+  scale:{mode:Phaser.Scale.NONE},pixelArt:false,antialias:true,roundPixels:true,
   scene:{create,update}};
 new Phaser.Game(configuracion);
 
@@ -84,15 +85,15 @@ function create(){
   pantallaHUD=this.add.container(0,0).setDepth(30);
   const fondoHUD=this.add.rectangle(480,45,960,90,0xffffff,.91);
   const linea=this.add.rectangle(480,88,960,4,0xf69cc3);
-  const marca=this.add.text(25,18,'💗 HUYE, AMIGA',{fontFamily:'Arial',fontSize:'22px',fontStyle:'bold',color:'#a53574'});
-  txtEstado=this.add.text(25,50,'',{fontFamily:'Arial',fontSize:'17px',fontStyle:'bold',color:'#8c497a'});
-  txtComodines=this.add.text(936,18,'',{fontFamily:'Arial',fontSize:'18px',fontStyle:'bold',color:'#925477'}).setOrigin(1,0);
-  const ayuda=this.add.text(938,52,'WASD / Flechas  •  1, 2, 3: comodines',{fontFamily:'Arial',fontSize:'13px',color:'#a37a95'}).setOrigin(1,0);
+  const marca=this.add.text(25,18,'💗 HUYE, AMIGA',{resolution:2,fontFamily:'Arial',fontSize:'22px',fontStyle:'bold',color:'#a53574'});
+  txtEstado=this.add.text(25,50,'',{resolution:2,fontFamily:'Arial',fontSize:'17px',fontStyle:'bold',color:'#8c497a'});
+  txtComodines=this.add.text(936,18,'',{resolution:2,fontFamily:'Arial',fontSize:'18px',fontStyle:'bold',color:'#925477'}).setOrigin(1,0);
+  const ayuda=this.add.text(938,52,'WASD / Flechas  •  1, 2, 3: comodines',{resolution:2,fontFamily:'Arial',fontSize:'13px',color:'#a37a95'}).setOrigin(1,0);
   pantallaHUD.add([fondoHUD,linea,marca,txtEstado,txtComodines,ayuda]);
   pantallaHUD.setVisible(false);
   const banda=this.add.rectangle(480,575,960,50,0xffffff,.86).setDepth(30);
-  txtFrase=this.add.text(480,572,'',{fontFamily:'Arial',fontSize:'15px',color:'#87456a',align:'center',wordWrap:{width:870}}).setOrigin(.5).setDepth(31);
-  txtAviso=this.add.text(480,110,'',{fontFamily:'Arial',fontSize:'18px',fontStyle:'bold',color:'#a33471',align:'center',wordWrap:{width:840}}).setOrigin(.5).setDepth(40);
+  txtFrase=this.add.text(480,572,'',{resolution:2,fontFamily:'Arial',fontSize:'15px',color:'#87456a',align:'center',wordWrap:{width:870}}).setOrigin(.5).setDepth(31);
+  txtAviso=this.add.text(480,110,'',{resolution:2,fontFamily:'Arial',fontSize:'18px',fontStyle:'bold',color:'#a33471',align:'center',wordWrap:{width:840}}).setOrigin(.5).setDepth(40);
   banda.setVisible(false);txtFrase.setVisible(false);txtAviso.setVisible(false);
   this.data.set('banda',banda);this.data.set('marca',marca);
   dibujarPersonalizacion(this);
@@ -137,7 +138,7 @@ function actualizarSalida(){
   if(meta&&meta.active)SpritesJuego.actualizarSalida(meta,recogidas>=necesarias);
 }
 function actualizarHUD(){
-  const resumen=`Etapa ${capitulo}${modo==='historia'?'/5':''} · 💗 ${recogidas}/${necesarias} · ⏱ ${tiempoFmt(totalSegundos)} · 🚩 ${esquivadas}`;
+  const resumen=`${postgameActivo?'POSTGAME · ':''}Etapa ${capitulo}${postgameActivo?'/8':modo==='historia'?'/5':''} · 💗 ${recogidas}/${necesarias} · ⏱ ${tiempoFmt(totalSegundos)} · 🚩 ${esquivadas}`;
   txtEstado.setText(resumen);
   const statsMovil=document.getElementById('mobile-status');
   if(statsMovil && statsMovil.textContent!==resumen)statsMovil.textContent=resumen;
@@ -159,7 +160,7 @@ function prepararEtapa(s){
   crearJardin(s,capitulo);
   recogidas=0;etapaSegundos=0;txtAviso.setVisible(false);avisoHasta=0;
   martinDisponibleEn=s.time.now+2500;rutaMartin=1;
-  necesarias=Math.min(3+capitulo,9);
+  necesarias=postgameActivo?(RUTAS[citaElegida]?.corazones??9):Math.min(3+capitulo,9);
   crearCorazones(s,necesarias);
   crearSalida(s);
   actualizarSalida();
@@ -172,7 +173,7 @@ function prepararEtapa(s){
   pantallaHUD.setVisible(true);s.data.get('banda').setVisible(true);txtFrase.setVisible(true);
   congeladosHasta=0;inmuneHasta=s.time.now+1700;ralentizadaHasta=0;
   banderaSiguiente=s.time.now+2300;fraseSiguiente=s.time.now+4700;
-  txtFrase.setText('🌷 '+tema.titulo+' — '+tema.sub+'   ¡Consigue '+necesarias+' corazones para abrir la salida!');
+  txtFrase.setText((postgameActivo?(RUTAS[citaElegida]?.postgame??'💸 Volviste con Alex: esquiva sus promesas.')+' ':'🌷 ')+tema.titulo+' — '+tema.sub+'   ¡Consigue '+necesarias+' corazones para abrir la salida!');
   fraseHasta=s.time.now+5500;
   estado='jugando';actualizarHUD();
 }
@@ -188,7 +189,7 @@ function dibujarPersonalizacion(s){
   });
 }
 function nuevaPartida(s,eleccion){
-  modo=eleccion;capitulo=1;vida=1;
+  modo=eleccion;capitulo=1;vida=1;postgameActivo=false;
   totalSegundos=0;esquivadas=0;comodas=[false,false,false];
   citaElegida=null;
   dibujarEleccion(s);
@@ -206,25 +207,17 @@ function estadoMovil(texto){
 function dibujarEleccion(s){
   pausarParaRelato(s,'eleccion');
   estadoMovil('Antes de aquella noche · Elige con quién querías salir');
-  const p=basePanel(s,'ANTES DE AQUELLA NOCHE','¿Con quién quieres salir?\nLas historias de Alex, Nico y Martín están por venir.');
+  const p=basePanel(s,'ANTES DE AQUELLA NOCHE','¿Con quién quieres salir?\nAlex: cuentas pendientes. Nico: promesas a medias.\nMartín: un atajo que sale caro.');
   const candidatos=[['Alex','Alexander'],['Nico','Nicolás'],['Martín','Martín']];
   candidatos.forEach(([nombre,personaje],i)=>{
     const x=300+i*180;
     p.add(s.add.image(x,346,'personaje_'+personaje).setScale(1.25));
     boton(s,p,x,421,162,52,nombre,()=>{
       citaElegida=personaje;
-      dibujarRutaPendiente(s,nombre);
+      if(personaje==='Alexander')dibujarHistoriaAlex(s);else dibujarHistoriaRuta(s);
     },0xb28ac7);
   });
   boton(s,p,480,497,235,40,'VOLVER AL MENÚ',()=>dibujarMenu(s),0x9f86cc);
-}
-function dibujarRutaPendiente(s,nombre){
-  pausarParaRelato(s,'rutaPendiente');
-  estadoMovil('Elegiste a '+nombre+' · Historia pendiente');
-  const p=basePanel(s,'ELEGISTE A '+nombre.toUpperCase(),'Su historia todavía está por escribirse.\nPuedes continuar a la introducción del juego\no volver para elegir otro personaje.');
-  p.add(s.add.image(480,364,'personaje_'+citaElegida).setScale(1.4));
-  boton(s,p,310,476,280,52,'CAMBIAR ELECCIÓN',()=>dibujarEleccion(s),0x9f86cc);
-  boton(s,p,650,476,280,52,'IR A LA INTRODUCCIÓN',()=>dibujarIntro(s,0));
 }
 function dibujarIntro(s,paso){
   estado='intro';detenerMovimiento();setPersonajesVisibles(false);
@@ -238,9 +231,9 @@ function dibujarIntro(s,paso){
   if(historia.personaje){
     p.add(s.add.image(480,378,historia.personaje==='chica'?SpritesJuego.claveProta:'personaje_'+historia.personaje).setScale(1.25));
   }else{
-    p.add(s.add.text(480,375,'🛟 '+AMIGAS[paso-4],{fontFamily:'Arial',fontSize:'30px',color:'#a53575'}).setOrigin(.5));
+    p.add(s.add.text(480,375,'🛟 '+AMIGAS[paso-4],{resolution:2,fontFamily:'Arial',fontSize:'30px',color:'#a53575'}).setOrigin(.5));
   }
-  p.add(s.add.text(480,425,(paso+1)+' / '+INTRO.length,{fontFamily:'Arial',fontSize:'15px',color:'#80536f'}).setOrigin(.5));
+  p.add(s.add.text(480,425,(paso+1)+' / '+INTRO.length,{resolution:2,fontFamily:'Arial',fontSize:'15px',color:'#80536f'}).setOrigin(.5));
   if(paso===0)boton(s,p,240,480,170,48,'← ELECCIÓN',()=>dibujarEleccion(s),0x9f86cc);
   if(paso>0)boton(s,p,240,480,170,48,'← ANTERIOR',()=>dibujarIntro(s,paso-1),0x9f86cc);
   boton(s,p,480,480,260,48,paso===INTRO.length-1?'¡A JUGAR!':'SIGUIENTE →',()=>paso===INTRO.length-1?prepararEtapa(s):dibujarIntro(s,paso+1));
@@ -256,7 +249,7 @@ function limpiarPanel(){
 }
 function boton(s,contenedor,x,y,ancho,alto,texto,accion,color=0xed78ae,letra='#ffffff'){
   const rec=s.add.rectangle(x,y,ancho,alto,color).setStrokeStyle(2,0xffffff,.9).setInteractive({useHandCursor:true});
-  const lab=s.add.text(x,y,texto,{fontFamily:'Arial',fontSize:'17px',fontStyle:'bold',color:letra,align:'center',wordWrap:{width:ancho-14}}).setOrigin(.5);
+  const lab=s.add.text(x,y,texto,{resolution:2,fontFamily:'Arial',fontSize:'17px',fontStyle:'bold',color:letra,align:'center',wordWrap:{width:ancho-14}}).setOrigin(.5);
   rec.on('pointerover',()=>rec.setScale(1.03));rec.on('pointerout',()=>rec.setScale(1));
   rec.on('pointerdown',accion);
   contenedor.add([rec,lab]);botonesPanel.push(rec);
@@ -268,8 +261,8 @@ function basePanel(s,titulo,subtitulo,lectura=false){
   const sombra=s.add.rectangle(484,304,817,485,0x986e92,.12);
   const base=s.add.rectangle(480,295,810,480,0xfffaff,.99).setStrokeStyle(5,0xf6a9d0);
   const escarapela=s.add.text(480,87,'🌸  ★  💌  ★  🌸',{fontSize:'20px'}).setOrigin(.5);
-  const tituloTxt=s.add.text(480,142,titulo,{fontFamily:'Arial',fontSize:titulo.length>29?'31px':'38px',fontStyle:'bold',color:'#a53575',align:'center',wordWrap:{width:730}}).setOrigin(.5);
-  const subtituloTxt=s.add.text(480,lectura?285:244,subtitulo,{fontFamily:'Arial',fontSize:'19px',color:'#80536f',align:'center',lineSpacing:9,wordWrap:{width:724}}).setOrigin(.5);
+  const tituloTxt=s.add.text(480,142,titulo,{resolution:2,fontFamily:'Arial',fontSize:titulo.length>29?'31px':'38px',fontStyle:'bold',color:'#a53575',align:'center',wordWrap:{width:730}}).setOrigin(.5);
+  const subtituloTxt=s.add.text(480,lectura?285:244,subtitulo,{resolution:2,fontFamily:'Arial',fontSize:'19px',color:'#80536f',align:'center',lineSpacing:9,wordWrap:{width:724}}).setOrigin(.5);
   panel.add([velo,sombra,base,escarapela,tituloTxt,subtituloTxt]);
   return panel;
 }
@@ -277,24 +270,75 @@ function dibujarMenu(s){
   window.resetearMovimientoTactil?.();
   estado='menu';
   const statsMovil=document.getElementById('mobile-status');
-  if(statsMovil)statsMovil.textContent='💗 Elige HISTORIA o MODO INFINITO para comenzar';liberarEscenario();setPersonajesVisibles(false);
+  if(statsMovil)statsMovil.textContent='Elige tu aventura · Tu paz va primero';
+  liberarEscenario();setPersonajesVisibles(false);
   pantallaHUD.setVisible(false);s.data.get('banda').setVisible(false);txtFrase.setVisible(false);txtAviso.setVisible(false);
-  const tela=s.add.graphics().setDepth(-3);tela.fillStyle(0xfff0f8);tela.fillRect(0,0,960,600);
-  for(let x=0;x<960;x+=58)for(let y=0;y<600;y+=58){tela.fillStyle(0xffd0e5,.23);tela.fillCircle(x,y,7);}
-  elementos.push(tela);
-  const p=basePanel(s,'¡HUYE, AMIGA, HUYE!','Alexander y Nicolás te persiguen.\nMartín reparte sorpresas en moto: 50 % ayuda, 50 % lío.\nConoce la historia, reúne corazones y escapa con tus amigas.');
-  PERSONAJES.forEach((n,i)=>{
-    const x=345+i*135;
-    const sprite=s.add.image(x,341,'personaje_'+n).setScale(1.17);
-    const label=s.add.text(x,391,n,{fontFamily:'Arial',fontSize:'15px',fontStyle:'bold',color:'#ab5077'}).setOrigin(.5);
-    p.add([sprite,label]);
-  });
-  boton(s,p,278,460,225,48,'📖 HISTORIA · 5 ETAPAS',()=>nuevaPartida(s,'historia'));
-  boton(s,p,523,460,225,48,'♾️ MODO INFINITO',()=>nuevaPartida(s,'infinito'),0x9e83cd);
-  boton(s,p,765,460,210,48,'💬 LIBRO DE FRASES',()=>dibujarGaleria(s),0x64bba0);
-  boton(s,p,480,410,420,32,'✦ '+protagonista.nombre+' · PERSONALIZAR',()=>dibujarPersonalizacion(s),0xb4819e);
-  const record=s.add.text(480,519,`🏆 Historias completadas: ${recordHistoria}  ·  Récord infinito: etapa ${recordInfinito}`,{fontFamily:'Arial',fontSize:'15px',color:'#ad7993'}).setOrigin(.5);
-  p.add(record);
+  limpiarPanel();
+  const p=panel=s.add.container(0,0).setDepth(100);
+  const g=s.add.graphics();p.add(g);
+  const caja=(x,y,w,h,r,c)=>{g.fillStyle(c);g.fillRoundedRect(x,y,w,h,r);};
+  caja(0,0,W,H,0,0xfff5ed);
+  g.fillStyle(0xfbe0eb);g.fillCircle(855,80,270);
+  g.fillStyle(0xf1dfef);g.fillCircle(20,580,180);
+  for(let x=24;x<W;x+=32)for(let y=20;y<H;y+=32){g.fillStyle(0xb57c99,.10);g.fillCircle(x,y,1);}
+  const texto=(x,y,t,tamano,color='#65344f',extra={})=>{
+    const obj=s.add.text(x,y,t,{resolution:2,fontFamily:'Arial',fontSize:tamano+'px',color,...extra});p.add(obj);return obj;
+  };
+  caja(44,32,216,28,14,0xf7dce8);
+  texto(58,39,'UN POCO DE DRAMA. MUCHA AMISTAD.',10,'#96476c',{fontStyle:'bold'});
+  texto(44,81,'¡HUYE, AMIGA,',48,'#a33168',{fontStyle:'bold'});
+  texto(44,133,'HUYE!',76,'#a33168',{fontStyle:'bold'});
+  texto(47,224,'Tu paz primero. El drama, bien lejos.',21,'#65344f',{fontStyle:'bold'});
+  texto(47,261,'Reúne corazones, esquiva las excusas\ny encuentra la salida con tus amigas.',17,'#876577',{lineSpacing:6});
+  caja(46,326,379,37,18,0xffffff);
+  texto(61,337,'5 capítulos   /   3 amigas   /   Una gran escapada',13,'#99647e');
+
+  // Una pequeña escena del jardín, con la protagonista al frente.
+  caja(482,48,434,323,30,0xe8b7cc);
+  caja(477,42,434,323,30,0xffedf4);
+  caja(491,56,406,295,23,0xf9dce9);
+  g.fillStyle(0xfff5ce);g.fillCircle(830,108,32);
+  caja(510,272,369,61,20,0xc4d8b6);
+  caja(636,197,76,136,18,0xfff4dd);
+  caja(554,209,266,39,18,0xfff4dd);
+  for(const [x,y] of [[520,192],[563,291],[795,285],[857,209],[761,179]]){
+    caja(x-16,y,32,20,7,0x91b59c);caja(x-10,y-8,21,19,6,0xa9c7a3);
+    g.fillStyle(0xf5aac6);g.fillCircle(x,y-1,4);
+  }
+  texto(511,73,'LA MISIÓN: ELEGIRTE A TI',11,'#9a5676',{fontStyle:'bold',letterSpacing:1});
+  p.add(s.add.image(686,229,SpritesJuego.claveProta).setScale(2.25));
+  p.add(s.add.image(559,242,'personaje_Alexander').setScale(1.1));
+  p.add(s.add.image(826,247,'personaje_Nicolás').setScale(1.1));
+  p.add(s.add.image(796,139,'personaje_Martín').setScale(.95));
+  texto(615,117,'TU HISTORIA\nTUS REGLAS',13,'#a33168',{align:'center',fontStyle:'bold',lineSpacing:2});
+  texto(731,211,'♥',25,'#d95790');texto(618,179,'♥',18,'#d95790');
+  // Cada control contiene su etiqueta para que toda la tarjeta responda al hover.
+  function tarjeta(x,y,w,h,fondo,titulo,detalle,accion,principal=false){
+    const c=s.add.container(x,y);p.add(c);
+    const bg=s.add.graphics();
+    bg.fillStyle(principal?0xb44377:0xe5cbd6);bg.fillRoundedRect(0,4,w,h,15);
+    bg.fillStyle(fondo);bg.fillRoundedRect(0,0,w,h,15);
+    const area=s.add.rectangle(w/2,h/2,w,h,0xffffff,0).setInteractive({useHandCursor:true});
+    const color=principal?'#ffffff':'#65344f';
+    const t=s.add.text(18,17,titulo,{resolution:2,fontFamily:'Arial',fontSize:'19px',fontStyle:'bold',color});
+    const d=s.add.text(18,47,detalle,{resolution:2,fontFamily:'Arial',fontSize:'12px',color:principal?'#ffe3ee':'#906c80'});
+    const flecha=s.add.text(w-28,21,'→',{resolution:2,fontFamily:'Arial',fontSize:'24px',color}).setOrigin(.5,0);
+    c.add([bg,area,t,d,flecha]);
+    area.on('pointerover',()=>c.setY(y-3));area.on('pointerout',()=>c.setY(y));
+    area.on('pointerdown',accion);botonesPanel.push(area);
+  }
+  tarjeta(490,315,394,45,0xffffff,'✦ '+protagonista.nombre,'',()=>dibujarPersonalizacion(s));
+  // El control del personaje usa una sola línea, con espacio para nombres largos.
+  const personalizar=p.list[p.list.length-1];
+  personalizar.list[2].setFontSize(16).setY(13);
+  personalizar.list[3].setText('Personalizar').setPosition(263,16);
+  personalizar.list[4].setFontSize(18).setY(11);
+  texto(47,396,'ELIGE TU ESCAPADA',11,'#a46b86',{fontStyle:'bold',letterSpacing:2});
+  tarjeta(44,422,300,90,0xd65b93,'Jugar la historia','5 capítulos para recuperar tu paz',()=>nuevaPartida(s,'historia'),true);
+  tarjeta(360,422,270,90,0xf0e6fa,'Modo infinito','¿Hasta dónde puedes llegar?',()=>nuevaPartida(s,'infinito'));
+  tarjeta(646,422,270,90,0xe3efe7,'Libro de frases','Las excusas tienen su colección',()=>dibujarGaleria(s));
+  texto(47,549,'♥  CORRE HACIA LO QUE TE HACE BIEN',11,'#a56b86',{fontStyle:'bold',letterSpacing:1});
+  texto(914,547,`Historias: ${recordHistoria}   ·   Récord infinito: etapa ${recordInfinito}`,13,'#906c80').setOrigin(1,0);
 }
 function dibujarGaleria(s){
   window.resetearMovimientoTactil?.();
@@ -305,7 +349,7 @@ function dibujarGaleria(s){
   for(const [i,n] of PERSONAJES.entries()){
     boton(s,p,303+i*177,286,160,46,n,()=>{libroNombre=n;actualizarGaleria();},0xcda3d2);
   }
-  const cita=s.add.text(480,356,'',{fontFamily:'Arial',fontSize:'26px',color:'#a23d71',align:'center',wordWrap:{width:675},lineSpacing:8}).setOrigin(.5);
+  const cita=s.add.text(480,356,'',{resolution:2,fontFamily:'Arial',fontSize:'26px',color:'#a23d71',align:'center',wordWrap:{width:675},lineSpacing:8}).setOrigin(.5);
   cita.setData('tipo','cita');p.add(cita);
   function actualizarGaleria(){cita.setText('«'+sacarFrase(libroNombre)+'»');}
   boton(s,p,364,475,250,52,'OTRA FRASE ✨',actualizarGaleria);
@@ -327,7 +371,7 @@ function crearBandera(s,t){
   const y=borde===2?108:borde===3?543:Phaser.Math.Between(128,532);
   const dx=jugadora.x-x,dy=jugadora.y-y;
   const d=Math.hypot(dx,dy)||1;
-  const v=Math.min(175,105+capitulo*7);
+  const v=(postgameActivo?210:Math.min(175,105+capitulo*7));
   const rojo=SpritesJuego.bandera(s,x,y);
   banderas.push({obj:rojo,vx:(dx/d)*v,vy:(dy/d)*v,nacio:t});
 }
@@ -377,7 +421,7 @@ function mostrarFotoMartin(s){
 }
 function contactoMartin(s,t){
   if(t<martinDisponibleEn)return;
-  martinDisponibleEn=t+12000;
+  martinDisponibleEn=t+(postgameActivo&&citaElegida==='Martín'?6500:12000);
   if(Math.random()<PROBABILIDAD_AYUDA_MARTIN){
     const [x,y]=puntoSeguro();
     jugadora.setPosition(x,y).setVelocity(0);
@@ -411,8 +455,12 @@ function terminar(s,nombre){
   if(statsMovil)statsMovil.textContent='💔 Te atraparon · ¡Vuelve a intentarlo!';detenerMovimiento();
   if(modo==='infinito'&&capitulo>recordInfinito){recordInfinito=capitulo;try{localStorage.setItem('huye_infinito_etapas',String(recordInfinito))}catch(e){}}
   const cita=sacarFrase(nombre);
-  const p=basePanel(s,'💔 TE ATRAPÓ '+nombre.toUpperCase(),`«${cita}»\n\n⏱ ${tiempoFmt(totalSegundos)}   🚩 ${esquivadas} esquivadas   🌷 Etapa ${capitulo}\nTus tres comodines se agotaron. ¡Una sola vida!`);
-  boton(s,p,356,476,270,56,'REINTENTAR 💗',()=>nuevaPartida(s,modo));
+  const derrota=postgameActivo?'Se agotó tu último rescate.':'Tus tres comodines se agotaron. ¡Una sola vida!';
+  const p=basePanel(s,'💔 TE ATRAPÓ '+nombre.toUpperCase(),`«${cita}»\n\n⏱ ${tiempoFmt(totalSegundos)}   🚩 ${esquivadas} esquivadas   🌷 Etapa ${capitulo}\n${derrota}`);
+  if(postgameActivo){
+    boton(s,p,356,476,270,56,'REINTENTAR RONDA',()=>{comodas=[false,true,true];prepararEtapa(s);});
+    boton(s,p,640,405,290,44,'CERRAR LA HISTORIA',()=>epilogoRutaActual(s),0x66aa90);
+  }else boton(s,p,356,476,270,56,'REINTENTAR 💗',()=>nuevaPartida(s,modo));
   boton(s,p,640,476,245,56,'MENÚ PRINCIPAL',()=>dibujarMenu(s),0x9f86cc);
 }
 function etapaSuperada(s){
@@ -420,11 +468,24 @@ function etapaSuperada(s){
   estado='etapa';
   const statsMovil=document.getElementById('mobile-status');
   if(statsMovil)statsMovil.textContent='✨ ¡Etapa superada! Toca SIGUIENTE ETAPA';detenerMovimiento();
+  if(postgameActivo){
+    pausarParaRelato(s,'postgameEtapa');
+    const ultima=capitulo>=8;
+    const ruta=RUTAS[citaElegida];
+    const mensaje=ruta
+      ? (ultima?ruta.cierre:ruta.ronda)
+      : (ultima?'Alex vuelve a decir: «La próxima invito yo».':'«Ahora sí te transfiero», dice Alex. No llega nada.');
+    estadoMovil(ultima?'Postgame completado':'Ronda extra superada');
+    const p=basePanel(s,ultima?'EL ÚLTIMO JARDÍN':'RONDA EXTRA SUPERADA',
+      mensaje+'\nCompletaste la ronda '+(capitulo-5)+' de 3.');
+    if(!ultima)boton(s,p,303,476,306,56,'SIGUIENTE RONDA →',()=>{capitulo++;prepararEtapa(s);},0xa66c92);
+    boton(s,p,ultima?480:650,476,320,56,ultima?'VER EPÍLOGO →':'CERRAR LA HISTORIA',()=>epilogoRutaActual(s),0x66aa90);
+    return;
+  }
   if(modo==='historia'&&capitulo>=CAPITULOS.length){
     estado='victoria';recordHistoria++;try{localStorage.setItem('huye_historia_tiempo',String(recordHistoria))}catch(e){}
-    const p=basePanel(s,'🏆 ¡GANASTE, '+protagonista.nombre.toUpperCase()+'!','Superaste los 5 capítulos y escapaste de las red flags.\n\n⏱ Tiempo total: '+tiempoFmt(totalSegundos)+'   🚩 Esquivadas: '+esquivadas+'\n🛟 Amigas disponibles: '+comodas.filter(v=>!v).length+' de 3\n💚 Tu paz fue el verdadero premio.');
-    boton(s,p,348,476,280,56,'VOLVER A JUGAR',()=>nuevaPartida(s,'historia'));
-    boton(s,p,649,476,275,56,'MENÚ PRINCIPAL',()=>dibujarMenu(s),0x72bda3);
+    if(citaElegida==='Alexander'){decisionAlex(s);return;}
+    decisionRuta(s);
     return;
   }
   const lista=CAPITULOS;
@@ -459,7 +520,7 @@ function update(t,delta){
     if(estanCongelados){ch.setVelocity(0).setTint(0x9bd7ff);continue;}
     ch.clearTint();
     const dx=jugadora.x-ch.x,dy=jugadora.y-ch.y,d=Math.hypot(dx,dy)||1;
-    const v=Math.min(201,79+i*5+capitulo*11+Math.min(18,etapaSegundos*.22));
+    const v=(postgameActivo?Math.min(223,195+i*8+(capitulo-6)*6+etapaSegundos*.25):Math.min(201,79+i*5+capitulo*11+Math.min(18,etapaSegundos*.22)));
     ch.setVelocity(dx/d*v,dy/d*v);
     if(d<33)contactoVillano(this,nombre,t);
     if(estado!=='jugando')return;
@@ -477,7 +538,7 @@ function update(t,delta){
   if(recogidas>=necesarias&&Math.hypot(jugadora.x-meta.x,jugadora.y-meta.y)<43){etapaSuperada(this);return;}
 
   // Banderitas que atraviesan el campo: esquivar suma al marcador.
-  if(t>=banderaSiguiente){crearBandera(this,t);banderaSiguiente=t+Math.max(1050,2550-capitulo*140);}
+  if(t>=banderaSiguiente){crearBandera(this,t);banderaSiguiente=t+(postgameActivo?(RUTAS[citaElegida]?.intervalo??650):Math.max(1050,2550-capitulo*140));}
   for(let i=banderas.length-1;i>=0;i--){
     const b=banderas[i];b.obj.x+=b.vx*segundos;b.obj.y+=b.vy*segundos;
     const toca=Math.hypot(jugadora.x-b.obj.x,jugadora.y-b.obj.y)<29;
