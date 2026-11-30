@@ -4,7 +4,7 @@
 
 **Autora** · Isabella Sarahy Hernández Quintana  
 **Modalidad** · Entrega individual  
-**Prototipo** · Abrir `index.html` en un navegador con conexión a Internet para cargar Phaser.
+**Prototipo** · Desde la portada `index.html`, pulsa **JUGAR** para abrir `juego/`. El navegador necesita conexión a Internet para cargar Phaser.
 
 ## 1. High Concept
 
