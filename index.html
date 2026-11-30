@@ -7,16 +7,16 @@
   <title>¡Huye, amiga, huye! · Diario de una huida</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./portada.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./portada.css?v=diario">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="top">
     <nav class="wrap" aria-label="Navegación principal">
-      <a class="brand" href="#contenido">♥ &nbsp; Huye, amiga, huye</a>
+      <a class="brand" href="#contenido">Huye, amiga, huye</a>
       <div class="nav-links">
-        <a href="#tablero">Tablero</a><a href="#rutas">Rutas</a><a href="#musica">Música</a>
+        <a href="#tablero">Diario</a><a href="#rutas">Las citas</a><a href="#musica">Escuchar</a>
       </div>
       <a class="button small" href="./juego/">JUGAR</a>
     </nav>
@@ -24,32 +24,26 @@
   <main id="contenido">
     <section class="hero wrap" aria-labelledby="titulo">
       <div class="intro">
-        <p class="eyebrow">Diario de una huida · Arcade narrativo</p>
+        <p class="handwritten">Querido diario,</p>
         <h1 id="titulo">¡Huye, amiga,<br><em>huye!</em></h1>
         <p class="logline">Tras una fiesta universitaria, cruza cinco jardines, esquiva banderas rojas y pide ayuda a tus amistades cuando la cita que dejaste atrás insiste en alcanzarte.</p>
-        <div class="actions"><a class="button play" href="./juego/">JUGAR <span aria-hidden="true">♥</span></a><a class="listen" href="#musica">Escuchar el álbum</a></div>
+        <div class="actions"><a class="button play" href="./juego/">JUGAR</a><a class="listen" href="#musica">Escuchar el álbum</a></div>
       </div>
-      <figure class="sleeve">
-        <div class="vinyl" aria-hidden="true"><span>♥</span></div>
-        <div class="cover">
-          <p>Recuerdos de una noche</p>
-          <img src="./pixel-preview.png" alt="Personajes del prototipo dibujados en pixel art">
-          <figcaption>La fiesta se acabó.<br><em>La noche todavía no.</em></figcaption>
-        </div>
+      <figure class="gate-photo">
+        <img src="./jardin-35mm.jpg" alt="Portón rosa entre flores silvestres en un jardín al atardecer" fetchpriority="high">
+        <figcaption class="handwritten">Me fui antes de que acabara la fiesta.</figcaption>
       </figure>
     </section>
 
-    <div class="ribbon"><div class="wrap"><span>♥</span> Historias ramificadas <span>✦</span> Pixel art <span>♥</span> Modo Infinito <span>✦</span> Teclado y móvil <span>♥</span></div></div>
-
     <section id="tablero" class="wrap section">
-      <div class="heading"><p class="eyebrow">El tablero de la noche</p><h2>Cosas que guardé<br><em>al volver a casa.</em></h2></div>
+      <div class="heading"><h2>Cosas que guardé<br><em>al volver a casa.</em></h2></div>
       <div class="pins">
-        <article class="pin mint"><span class="symbol" aria-hidden="true">♥</span><h3>Corazones en el jardín</h3><p>Reúne todos los corazones de la etapa antes de cruzar el portón. En Historia pasas de cuatro en el primer jardín a ocho en el último.</p></article>
-        <article class="pin pink"><span class="symbol" aria-hidden="true">⚑</span><h3>Recortes de banderas rojas</h3><p>Las banderas salen desde los bordes y te ralentizan si te alcanzan. Mira hacia dónde van antes de cambiar de corredor.</p></article>
-        <article class="pin lavender"><span class="symbol" aria-hidden="true">✿</span><h3>La llamada al grupo</h3><p>Sami, Paul y Ali pueden rescatarte una vez cada quien. Pide ayuda cerca de un perseguidor o guarda el rescate para cuando te atrapen.</p></article>
-        <article class="pin cream"><span class="symbol" aria-hidden="true">∞</span><h3>Otra vuelta</h3><p>En Modo Infinito, cada portón abre un jardín más. Tu mejor etapa queda guardada en este navegador.</p></article>
-        <article class="pin cream"><span class="symbol" aria-hidden="true">✧</span><h3>Un look para salir</h3><p>Personaliza el nombre, el cabello, los ojos y la ropa de la protagonista antes de elegir tu historia.</p></article>
-        <article class="pin mint"><span class="symbol" aria-hidden="true">☾</span><h3>Una última decisión</h3><p>Al salir del quinto jardín, puedes cerrar la historia o jugar tres rondas extra. Cada ruta tiene su propio epílogo.</p></article>
+        <figure class="diary-photo"><img src="./diario-35mm.jpg" alt="Diario abierto con una cinta rosa y violetas secas" loading="lazy"></figure>
+        <article class="pin mint"><h3>Corazones en el jardín</h3><p>Reúne todos los corazones de la etapa antes de cruzar el portón. Si las banderas rojas te alcanzan, te ralentizan.</p></article>
+        <article class="pin pink"><h3>La llamada al grupo</h3><p>Sami, Paul y Ali pueden rescatarte una vez cada quien. Pide ayuda cerca de un perseguidor o guarda el rescate para cuando te atrapen.</p></article>
+        <figure class="game-photo"><img src="./pixel-preview.png" alt="Personajes de Huye, amiga, huye en pixel art" loading="lazy"><figcaption class="handwritten">Así se ve en el juego.</figcaption></figure>
+        <article class="pin lavender"><h3>Otra vuelta</h3><p>Personaliza a la protagonista y elige Historia o Modo Infinito. En Infinito, cada portón abre otro jardín y tu récord queda guardado en el navegador.</p></article>
+        <article class="pin cream"><h3>Una última decisión</h3><p>Al salir del quinto jardín, puedes cerrar la historia o jugar tres rondas extra. Cada ruta tiene su propio epílogo.</p></article>
       </div>
     </section>
 
@@ -76,7 +70,7 @@
     </section>
 
     <section id="musica" class="wrap section music">
-      <div class="heading"><p class="eyebrow">Para escuchar después de la fiesta</p><h2>El álbum que<br><em>inspiró la portada.</em></h2><p><cite>you seem pretty sad for a girl so in love</cite>, de Olivia Rodrigo, acompaña el paso de la ilusión de una cita al momento de decidir que te quieres ir.</p><p>Pulsa reproducir para escuchar mientras recorres el tablero. Spotify puede ofrecer adelantos según tu sesión y disponibilidad.</p><a class="listen" href="https://open.spotify.com/album/18qJgKH8dyYe2RRp6TbnNY">Abrir el álbum en Spotify</a></div>
+      <div class="heading"><p class="handwritten">Para el camino a casa</p><h2>El álbum que<br><em>inspiró la portada.</em></h2><p><cite>you seem pretty sad for a girl so in love</cite>, de Olivia Rodrigo.</p><p>Pulsa reproducir para escuchar mientras lees el diario. Spotify puede ofrecer adelantos según tu sesión y disponibilidad.</p><a class="listen" href="https://open.spotify.com/album/18qJgKH8dyYe2RRp6TbnNY">Abrir el álbum en Spotify</a></div>
       <iframe title="Reproductor del álbum de Olivia Rodrigo en Spotify" src="https://open.spotify.com/embed/album/18qJgKH8dyYe2RRp6TbnNY" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </section>
 
@@ -85,14 +79,14 @@
         <p class="eyebrow">Una nota para después</p>
         <h2>Mi paz <em>primero.</em></h2>
         <p>Las banderas rojas cambian tu recorrido en el jardín. Los rescates convierten pedir ayuda en una decisión que tomas bajo presión. Y, al final, tú decides si quieres volver. Esas tres acciones dan pie a hablar de señales de alerta, redes de apoyo y límites personales.</p>
-        <a class="button play" href="./juego/">JUGAR <span aria-hidden="true">♥</span></a>
+        <a class="button play" href="./juego/">JUGAR</a>
         <p class="controls">Muévete con flechas, WASD o el joystick táctil. Pide rescate con 1, 2 y 3 o con los botones de Sami, Paul y Ali.</p>
       </div>
     </section>
   </main>
   <footer id="creditos">
     <div class="wrap footer">
-      <section><h2>Muro de Honor</h2><p>Diseño, narrativa, programación y arte del prototipo por Isabella Sarahy Hernández Quintana.</p><p>Motor <a href="https://github.com/phaserjs/phaser/blob/v3.90.0/LICENSE.md">Phaser 3.90 · licencia MIT</a>.</p><p>La música de la portada se reproduce mediante Spotify. El prototipo de Phaser todavía no incluye música ni efectos sonoros.</p></section>
+      <section><h2>Muro de Honor</h2><p>Diseño, narrativa, programación y pixel art del prototipo por Isabella Sarahy Hernández Quintana. Imágenes editoriales de la portada creadas con ImageGen.</p><p>Motor <a href="https://github.com/phaserjs/phaser/blob/v3.90.0/LICENSE.md">Phaser 3.90 · licencia MIT</a>.</p><p>Música de Olivia Rodrigo mediante Spotify.</p></section>
       <section><h2>Clasificación creativa</h2><p><strong>13+ · A esquivar banderas rojas.</strong> Propuesta para el taller, sin certificación oficial. Incluye persecución caricaturesca y presión en relaciones ficticias.</p></section>
     </div>
   </footer>
