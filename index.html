@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./portada.css?v=diario">
+  <link rel="stylesheet" href="./portada.css?v=canciones">
+  <script src="./musica.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -16,7 +17,7 @@
     <nav class="wrap" aria-label="Navegación principal">
       <a class="brand" href="#contenido">Huye, amiga, huye</a>
       <div class="nav-links">
-        <a href="#tablero">Diario</a><a href="#rutas">Las citas</a><a href="#musica">Escuchar</a>
+        <a href="#tablero">Diario</a><a href="#rutas">Canciones</a><a href="#musica">Escuchar</a>
       </div>
       <a class="button small" href="./juego/">JUGAR</a>
     </nav>
@@ -49,12 +50,56 @@
 
     <div class="tracks">
       <section id="rutas" class="wrap section">
-        <div class="heading"><p class="eyebrow">Lista de pistas · Modo Historia</p><h2>Tres citas.<br><em>Tres formas de irte.</em></h2><p>Abre cada pista para conocer la historia antes de elegir una ruta.</p></div>
-        <div class="tracklist">
-          <details><summary><span class="track-no">01</span><span><strong>Alex</strong><small>La cuenta nunca termina</small></span></summary><p>Prometía invitarte y tú acababas pagando. Su historia pregunta qué pasa cuando sostienes sola el esfuerzo de una relación.</p></details>
-          <details><summary><span class="track-no">02</span><span><strong>Nico</strong><small>Tres citas pendientes</small></span></summary><p>Te pedía tiempo y cancelaba planes. Entre promesas y conversaciones a medias, su ruta gira alrededor de lo que decides seguir esperando.</p></details>
-          <details><summary><span class="track-no">03</span><span><strong>Martín</strong><small>Tres vueltas de más</small></span></summary><p>En el jardín patrulla en moto. A veces te ayuda a salir del apuro y otras veces te ralentiza. Su historia pone a prueba cuánto respeta lo que le pides tomar en serio.</p></details>
+        <div class="heading"><p class="eyebrow">Lado A</p><h2>Las canciones <em>de aquella noche.</em></h2><p>Una canción de Olivia Rodrigo para cada cita y otra para la chica que se fue. Las elegí como parte del diario del juego.</p></div>
+        <div class="album-grid">
+          <article class="album-entry">
+            <figure><img src="./fotos-diario/alex.jpg" alt="Dos tazas y un recibo sobre una mesa de café" width="504" height="504" loading="lazy"></figure>
+            <div class="album-copy"><h3>Alex</h3><p class="handwritten">La cuenta nunca termina</p><p>Prometía invitarte y tú acababas pagando. Esta canción acompaña el momento en que haces cuentas y ves cuánto de la relación estabas sosteniendo sola.</p><a class="song-link" href="https://open.spotify.com/track/16xRAbH0vI3iKvDEhWQ4ZO">Escuchar <cite>less</cite></a></div>
+          </article>
+          <article class="album-entry">
+            <figure><img src="./fotos-diario/nico.jpg" alt="Una silla vacía junto a una mesa al anochecer" width="504" height="504" loading="lazy"></figure>
+            <div class="album-copy"><h3>Nico</h3><p class="handwritten">Tres citas pendientes</p><p>Le guardaste un sitio para una cita que volvió a cancelar. Su canción suena a la distancia entre lo que esperabas y lo que llegó.</p><a class="song-link" href="https://open.spotify.com/track/4bkClAuofJULiaIZsuL3gT">Escuchar <cite>expectations</cite></a></div>
+          </article>
+          <article class="album-entry">
+            <figure><img src="./fotos-diario/martin.jpg" alt="Casco de moto sobre una cerca rosa" width="504" height="504" loading="lazy"></figure>
+            <div class="album-copy"><h3>Martín</h3><p class="handwritten">Tres vueltas de más</p><p>Podía hacerte reír y, en la misma conversación, tratar como un chiste algo que te importaba. Le queda una canción para esos recuerdos que todavía te sacan una sonrisa rara.</p><a class="song-link" href="https://open.spotify.com/track/49j6SvuvWfbEKZKzsHCdLJ">Escuchar <cite>stupid song</cite></a></div>
+          </article>
+          <article class="album-entry">
+            <figure><img src="./fotos-diario/protagonista.jpg" alt="Zapatillas blancas en un sendero entre flores" width="504" height="504" loading="lazy"></figure>
+            <div class="album-copy"><h3>La protagonista</h3><p class="handwritten">El camino de vuelta</p><p>La última decisión es suya. Después de cinco jardines, elige si se queda un rato más o vuelve a casa por su cuenta.</p><a class="song-link" href="https://open.spotify.com/track/4ZaELPTGSaJo2lueR8fUpD">Escuchar <cite>my way</cite></a></div>
+          </article>
         </div>
+      </section>
+    </div>
+
+    <section id="amistades" class="wrap section friends">
+      <div class="heading"><p class="eyebrow">La llamada al grupo</p><h2>Sami, Paul <em>y Ali.</em></h2><p>Comparten <cite>the cure</cite>. Su pista pertenece al momento de la noche en que alguien te contesta y te ayuda a salir. Cada amistad tiene un rescate en el juego.</p><a class="song-link" href="https://open.spotify.com/track/77JxSDvDcZVXNptwJOTX3m">Escuchar <cite>the cure</cite></a></div>
+      <div class="contact-strip">
+        <figure><img src="./fotos-diario/sami.jpg" alt="Teléfono rosa y una llave sobre la cama" width="504" height="504" loading="lazy"><figcaption class="handwritten">Sami</figcaption></figure>
+        <figure><img src="./fotos-diario/paul.jpg" alt="Foto guardada en la nevera con un imán de flor violeta" width="504" height="504" loading="lazy"><figcaption class="handwritten">Paul</figcaption></figure>
+        <figure><img src="./fotos-diario/ali.jpg" alt="Un clavel rosa junto a un sobre blanco" width="504" height="504" loading="lazy"><figcaption class="handwritten">Ali</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="encore">
+      <section id="epilogos" class="wrap section">
+        <div class="heading"><p class="eyebrow">Lado B · Epílogos</p><h2>Lo que vino <em>después.</em></h2><p>Si todavía quieres descubrir los finales por tu cuenta, guarda este lado para después de jugar.</p></div>
+        <details class="encore-details">
+          <summary>Ver las canciones de los epílogos</summary>
+          <div class="encore-grid">
+          <article class="album-entry gabriel">
+            <div class="album-copy"><p class="handwritten">Una noticia para celebrar</p><h3>Gabriel</h3><p>Él celebra el ascenso de la protagonista. Elegí esta pista para las mariposas de ese encuentro, cuando ella tiene algo propio que celebrar.</p><a class="song-link" href="https://open.spotify.com/track/3fRCAPMMZ8l8P9YKI6OCzD">Escuchar <cite>drop dead</cite></a></div>
+          </article>
+          <article class="album-entry">
+            <figure><img src="./fotos-diario/mateo.jpg" alt="Radio portátil sobre tela lavanda" width="504" height="504" loading="lazy"></figure>
+            <div class="album-copy"><h3>Mateo</h3><p>Para la escena en la que comparten su interés por la radio. Suena a una conversación que se alarga sin que nadie mire la hora.</p><a class="song-link" href="https://open.spotify.com/track/5Ndn1irZG8l6xpcLMGeNvc">Escuchar <cite>purple</cite></a></div>
+          </article>
+          <article class="album-entry">
+            <figure><img src="./fotos-diario/julian.jpg" alt="Sendero entre hierba alta y árboles" width="504" height="504" loading="lazy"></figure>
+            <div class="album-copy"><h3>Julián</h3><p>Para un paseo tranquilo en el que él respeta el paso que ella marca.</p><a class="song-link" href="https://open.spotify.com/track/4kX7xkopoXZCfE1D6fNwl2">Escuchar <cite>honeybee</cite></a></div>
+          </article>
+          </div>
+        </details>
       </section>
     </div>
 
@@ -71,7 +116,11 @@
 
     <section id="musica" class="wrap section music">
       <div class="heading"><p class="handwritten">Para el camino a casa</p><h2>El álbum que<br><em>inspiró la portada.</em></h2><p><cite>you seem pretty sad for a girl so in love</cite>, de Olivia Rodrigo.</p><p>Pulsa reproducir para escuchar mientras lees el diario. Spotify puede ofrecer adelantos según tu sesión y disponibilidad.</p><a class="listen" href="https://open.spotify.com/album/18qJgKH8dyYe2RRp6TbnNY">Abrir el álbum en Spotify</a></div>
-      <iframe title="Reproductor del álbum de Olivia Rodrigo en Spotify" src="https://open.spotify.com/embed/album/18qJgKH8dyYe2RRp6TbnNY" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="player">
+        <p id="pista-actual" class="handwritten" tabindex="-1" aria-live="polite">Olivia Rodrigo · Álbum completo</p>
+        <iframe id="spotify" title="Reproductor de Olivia Rodrigo en Spotify" src="https://open.spotify.com/embed/album/18qJgKH8dyYe2RRp6TbnNY" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <a id="volver-al-album" href="https://open.spotify.com/album/18qJgKH8dyYe2RRp6TbnNY" hidden>Volver al álbum completo</a>
+      </div>
     </section>
 
     <section class="letter">
