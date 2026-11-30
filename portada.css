@@ -21,22 +21,12 @@ a:hover { text-decoration-thickness: 2px; }
 .skip { position: fixed; top: .5rem; left: .5rem; z-index: 2; padding: .6rem 1rem; background: var(--paper); transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
-.top { background: var(--tea); border-bottom: 1px solid #d9b5c4; }
-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 5rem; gap: 1.5rem; }
-.brand { display: inline-flex; align-items: center; justify-self: start; gap: .65rem; color: var(--ink); text-decoration: none; font: 2rem/.95 var(--serif); }
-.brand em { color: var(--rose); }
-.brand-flower { display: grid; place-items: center; flex: 0 0 auto; width: 1.75rem; aspect-ratio: 1; border: 1px solid #c18ba0; border-radius: 50%; color: var(--rose); font: 1rem/1 Georgia, serif; }
-.nav-links { display: flex; gap: clamp(1rem, 3.5vw, 2.75rem); }
-.nav-links a { padding-block: .3rem; border-bottom: 1px solid transparent; font-size: .88rem; font-weight: 650; text-decoration: none; }
-.nav-links a:hover, .nav-links a:focus-visible { border-bottom-color: var(--rose); color: var(--rose); }
 .button { display: inline-flex; align-items: center; justify-content: center; padding: .55rem 1.2rem; background: var(--rose); color: #fff8f1; border: 1px solid var(--rose); text-decoration: none; font-size: .84rem; font-weight: 700; letter-spacing: .12em; }
 .button:hover { background: #602e41; }
-.small { justify-self: end; gap: .55rem; min-height: 2.55rem; border-radius: 2rem; font-size: .92rem; letter-spacing: .03em; }
-.small span { font-size: .67em; }
 .play { min-width: 9.5rem; min-height: 3.2rem; border-radius: .28rem; }
 .listen { color: var(--rose); font-weight: 700; }
 
-.hero { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.2rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem); }
+.hero { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.2rem, 6vw, 6rem) clamp(3rem, 6vw, 5rem); }
 .handwritten { margin: 0; font: 600 clamp(1.45rem, 3vw, 2rem)/1.1 var(--hand); color: var(--rose); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: .9; margin: 0; }
 h1 { margin-top: .75rem; font-size: clamp(4.35rem, 7.8vw, 8.2rem); letter-spacing: -.045em; }
@@ -44,7 +34,9 @@ h2 { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -.025em; }
 h3 { font-size: clamp(2rem, 3vw, 2.9rem); }
 h1 em, h2 em { color: var(--rose); }
 .logline { max-width: 35ch; margin-block: 1.45rem; }
-.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; }
+.diary-index { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1.35rem; width: fit-content; max-width: 100%; margin-top: 1.6rem; padding-top: .65rem; border-top: 1px solid var(--rule); }
+.diary-index a { color: var(--rose); font: 600 1.42rem/1.15 var(--hand); text-decoration: underline; text-decoration-color: #ba8496; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.diary-index a:hover { color: var(--ink); text-decoration-color: currentColor; }
 figure { margin: 0; }
 .gate-photo { position: relative; background: #fffaf4; padding: .7rem .7rem .85rem; transform: rotate(2deg); box-shadow: 2px 6px 18px #53263729; }
 .gate-photo::before, .diary-photo::before { content: ""; position: absolute; z-index: 1; top: -.48rem; left: 45%; width: 5rem; height: 1.45rem; background: #d4a3a3a6; transform: rotate(-8deg); }
@@ -118,11 +110,6 @@ iframe { display: block; max-width: 100%; border: 0; border-radius: .6rem; backg
 }
 @media (max-width: 40rem) {
   .wrap { width: calc(100% - 2.4rem); }
-  nav { grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; padding-block: .8rem .6rem; }
-  .brand { font-size: clamp(1.43rem, 5.4vw, 1.85rem); gap: .4rem; }
-  .brand-flower { width: 1.4rem; font-size: .8rem; }
-  .small { padding-inline: .85rem; }
-  .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; padding-top: .25rem; border-top: 1px solid #dbb7c5; }
   .hero, .album-grid, .friends, .encore-grid, .music, .footer { grid-template-columns: 1fr; }
   .hero { gap: 2.6rem; }
   h1 { font-size: clamp(3.3rem, 13vw, 5.1rem); }

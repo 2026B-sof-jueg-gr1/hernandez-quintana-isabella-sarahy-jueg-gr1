@@ -8,27 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./portada.css?v=rosa-te">
+  <link rel="stylesheet" href="./portada.css?v=indice">
   <script src="./musica.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="top">
-    <nav class="wrap" aria-label="Navegación principal">
-      <a class="brand" href="#contenido"><span class="brand-flower" aria-hidden="true">✿</span><span>Huye, amiga, <em>huye.</em></span></a>
-      <div class="nav-links">
-        <a href="#tablero">Diario</a><a href="#rutas">Canciones</a><a href="#musica">Escuchar</a>
-      </div>
-      <a class="button small" href="./juego/"><span aria-hidden="true">▶</span> Jugar</a>
-    </nav>
-  </header>
   <main id="contenido">
     <section class="hero wrap" aria-labelledby="titulo">
       <div class="intro">
         <p class="handwritten">Querido diario,</p>
         <h1 id="titulo">¡Huye, amiga,<br><em>huye!</em></h1>
         <p class="logline">Tras una fiesta universitaria, cruza cinco jardines, esquiva banderas rojas y pide ayuda a tus amistades cuando la cita que dejaste atrás insiste en alcanzarte.</p>
-        <div class="actions"><a class="button play" href="./juego/">JUGAR</a><a class="listen" href="#musica">Escuchar el álbum</a></div>
+        <a class="button play" href="./juego/">JUGAR</a>
+        <nav class="diary-index" aria-label="Índice del diario">
+          <a href="#tablero">El diario</a>
+          <a href="#rutas">Las canciones</a>
+          <a href="#musica">El álbum</a>
+        </nav>
       </div>
       <figure class="gate-photo">
         <img src="./jardin-35mm.jpg" alt="Portón rosa entre flores silvestres en un jardín al atardecer" fetchpriority="high">
