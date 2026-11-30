@@ -55,7 +55,7 @@ function finalLibreAlex(s){
   // Maletín y paso animado: el éxito lo construyó ella, antes del encuentro.
   const maletin=s.add.rectangle(181,337,23,19,0x995d45).setStrokeStyle(2,0x623e37);p.add(maletin);
   const desconocido=crearDesconocidoAlex(s,780,322);p.add(desconocido);
-  const nombre=t(780,231,'????',20,'#a33168');nombre.setAlpha(0);desconocido.setAlpha(0);
+  const nombre=t(780,231,'?????',20,'#a33168');nombre.setAlpha(0);desconocido.setAlpha(0);
   const animaciones=[],temporizadores=[];
   animaciones.push(s.tweens.add({targets:chica,y:318,duration:180,yoyo:true,repeat:21}));
   animaciones.push(s.tweens.add({targets:chica,x:609,duration:7200,ease:'Linear'}));
@@ -64,13 +64,13 @@ function finalLibreAlex(s){
     if(!p.active)return;
     desconocido.setAlpha(1);nombre.setAlpha(1);
     titulo.setText('Y entonces… alguien se cruzó en tu camino.');
-    relato.setText('????: «Se te cayó esto…»\nTe devuelve la credencial y sonríe. Es absurdamente guapo.');
+    relato.setText('?????: «Se te cayó esto…»\nTe devuelve la credencial y sonríe. Es absurdamente guapo.');
   }));
   temporizadores.push(s.time.delayedCall(12000,()=>{
     if(!p.active)return;
     titulo.setText('Esta vez, no necesitas que nadie te salve.');
-    nombre.setText('Gabriel');
-    relato.setText('Gabriel: «¿Te gustaría celebrar con un café otro día?»\nEl viernes se encuentran. Cada quien invita una ronda y brindan por tu ascenso.');
+
+    relato.setText('?????: «¿Te gustaría celebrar con un café otro día?»\nEl viernes se encuentran. Cada quien invita una ronda y brindan por tu ascenso.');
     t(480,514,'Un nuevo comienzo. A tu ritmo. Sin deudas pendientes.',15,'#a33168');
   }));
   boton(s,p,480,562,265,42,'FIN · VOLVER AL MENÚ',()=>dibujarMenu(s),0xb86590);

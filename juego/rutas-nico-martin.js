@@ -17,7 +17,7 @@ const RUTAS = {
     cierre: 'Nico vuelve a cancelar. Esta vez, tu tarde sigue en pie.',
     corazones: 8,
     intervalo: 560,
-    final: ['UNA CANCIÓN ENTERA', 'Semanas después, presentas tu primera lista en la radio universitaria. Mateo, que escucha el programa, te pregunta por la última canción. Conversan hasta que apagan las luces del estudio.', 'Mateo propone ir a una feria de discos el sábado. Te pregunta qué hora te queda bien y llega a tiempo. Tú escoges el primer disco. Él te cuenta por qué eligió el suyo.']
+    final: ['UNA CANCIÓN ENTERA', 'Semanas después, presentas tu primera lista en la radio universitaria. ?????, que escucha el programa, te pregunta por la última canción. Conversan hasta que apagan las luces del estudio.', 'Él propone ir a una feria de discos el sábado. Te pregunta qué hora te queda bien y llega a tiempo. Tú escoges el primer disco. Él te cuenta por qué eligió el suyo.']
   },
   'Martín': {
     nombre: 'Martín',
@@ -35,7 +35,7 @@ const RUTAS = {
     cierre: 'Martín vuelve a improvisar. Tú ya sabes cómo quieres volver a casa.',
     corazones: 9,
     intervalo: 790,
-    final: ['UN PASEO A TU RITMO', 'Meses después, terminas de arreglar tu bicicleta en un taller comunitario. Julián pregunta si puede pedalear contigo hasta el parque. Cuando cambias de idea y eliges ir por la ciclovía, acepta encantado.', 'En el parque comparten las mandarinas que cada uno llevó. Julián te pregunta si quieres volver el domingo. Dices que sí y eligen juntos dónde encontrarse.']
+    final: ['UN PASEO A TU RITMO', 'Meses después, terminas de arreglar tu bicicleta en un taller comunitario. ????? pregunta si puede pedalear contigo hasta el parque. Cuando cambias de idea y eliges ir por la ciclovía, acepta encantado.', 'En el parque comparten las mandarinas que cada uno llevó. Él te pregunta si quieres volver el domingo. Dices que sí y eligen juntos dónde encontrarse.']
   }
 };
 
