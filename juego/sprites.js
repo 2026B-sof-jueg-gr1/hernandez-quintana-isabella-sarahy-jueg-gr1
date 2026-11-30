@@ -160,6 +160,18 @@ const SpritesJuego=(()=>{
     return s.add.image(0,0,key).setOrigin(0).setDepth(-3);
   }
   function jardinera(s,x,y,w,h,color){
+    const key='jardinera_'+w+'_'+h+'_'+color;
+    const centroX=w/2+12,centroY=h/2+8;
+    if(!s.textures.exists(key)){
+      const g=dibujarJardinera(s,centroX,centroY,w,h,color);
+      g.generateTexture(key,w+24,h+25);
+      g.destroy();
+    }
+    const dibujo=s.add.image(x-centroX,y-centroY,key).setOrigin(0).setDepth(3);
+    const cuerpo=s.add.rectangle(x,y,w,h,0xffffff,0).setDepth(2);
+    return {dibujo,cuerpo};
+  }
+  function dibujarJardinera(s,x,y,w,h,color){
     const g=s.add.graphics().setDepth(3),p=pincel(g),left=x-w/2,top=y-h/2;
     p.el(x,y+h*.55,w+13,12,0x6b4865,.14);
     p.rr(left-2,top+3,w+4,h+3,6,0xa97978);p.rr(left-1,top+1,w+2,h,5,0xe3b7a2);
@@ -175,9 +187,7 @@ const SpritesJuego=(()=>{
       const px=left+13+i*23,py=top+7+(i%2)*7;
       p.ln(px,py+5,px,py-1,0x47745c,1);flor(g,px,py,4.2,i%2?0xfff0da:0xffd6e8);
     }
-    // El rectángulo invisible conserva las dimensiones del obstáculo original.
-    const cuerpo=s.add.rectangle(x,y,w,h,0xffffff,0).setDepth(2);
-    return {dibujo:g,cuerpo};
+    return g;
   }
   function corazon(s,x,y){
     const aro=s.add.circle(x,y,20,0xf9c3d9,.3).setStrokeStyle(1,0xffffff,.8).setDepth(5);
