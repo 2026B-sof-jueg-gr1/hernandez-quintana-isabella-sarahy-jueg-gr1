@@ -5,6 +5,7 @@
 'use strict';
 
 const W=960, H=600;
+const VELOCIDAD_JUGADORA=285, VELOCIDAD_RALENTIZADA=180;
 const VILLANOS=['Alexander','Nicolás'];
 const PERSONAJES=['Martín',...VILLANOS];
 const PROBABILIDAD_AYUDA_MARTIN=0.5;
@@ -21,6 +22,7 @@ const RECOGIDAS=[[140,164],[420,156],[794,160],[258,303],[515,315],[760,303],[14
 let estado='menu',modo='historia',capitulo=1,vida=1;
 let escena,jugadora,chicos={},controles,teclasExtra,arbustos,comodas=[false,false,false];
 let elementos=[],flores=[],banderas=[],meta,panel=null,pantallaHUD,txtEstado,txtComodines,txtFrase,txtAviso;
+let statsMovil,botonesRescate;
 let recogidas=0,necesarias=4,esquivadas=0,totalSegundos=0,etapaSegundos=0;
 let congeladosHasta=0,inmuneHasta=0,ralentizadaHasta=0,banderaSiguiente=0,fraseSiguiente=0,avisoHasta=0,fraseHasta=0;
 let colaFrases={},libroNombre='Martín';
@@ -63,6 +65,8 @@ function tiempoFmt(v){return v.toFixed(1)+' s';}
 
 function create(){
   escena=this;
+  statsMovil=document.getElementById('mobile-status');
+  botonesRescate=AMIGAS.map((_,i)=>document.getElementById('helper'+i));
   this.cameras.main.setBackgroundColor('#fff4f9');
   this.physics.world.setBounds(20,100,920,450);
   SpritesJuego.crearTexturas(this);
@@ -140,12 +144,14 @@ function actualizarSalida(){
 function actualizarHUD(){
   const resumen=`${postgameActivo?'POSTGAME · ':''}Etapa ${capitulo}${postgameActivo?'/8':modo==='historia'?'/5':''} · 💗 ${recogidas}/${necesarias} · ⏱ ${tiempoFmt(totalSegundos)} · 🚩 ${esquivadas}`;
   txtEstado.setText(resumen);
-  const statsMovil=document.getElementById('mobile-status');
   if(statsMovil && statsMovil.textContent!==resumen)statsMovil.textContent=resumen;
   txtComodines.setText('🛟 Sami '+(comodas[0]?'✖':'✓')+'   Paul '+(comodas[1]?'✖':'✓')+'   Ali '+(comodas[2]?'✖':'✓'));
   for(let i=0;i<3;i++){
-    const b=document.getElementById('helper'+i);
-    if(b){b.classList.toggle('used',comodas[i]);b.disabled=comodas[i];}
+    const b=botonesRescate[i];
+    if(b&&b.disabled!==comodas[i]){
+      b.classList.toggle('used',comodas[i]);
+      b.disabled=comodas[i];
+    }
   }
 }
 function setPersonajesVisibles(v){
@@ -504,7 +510,7 @@ function update(t,delta){
   const ix=Number(controles.right.isDown||teclasExtra.D.isDown||tactil.right)-Number(controles.left.isDown||teclasExtra.A.isDown||tactil.left)+stick.x;
   const iy=Number(controles.down.isDown||teclasExtra.S.isDown||tactil.down)-Number(controles.up.isDown||teclasExtra.W.isDown||tactil.up)+stick.y;
   const modulo=Math.hypot(ix,iy)||1;
-  const velocidad=t<ralentizadaHasta?145:235;
+  const velocidad=t<ralentizadaHasta?VELOCIDAD_RALENTIZADA:VELOCIDAD_JUGADORA;
   jugadora.setVelocity(ix/modulo*velocidad,iy/modulo*velocidad);
   jugadora.setAlpha(t<inmuneHasta?(.65+.35*Math.abs(Math.sin(t/150))):1);
 

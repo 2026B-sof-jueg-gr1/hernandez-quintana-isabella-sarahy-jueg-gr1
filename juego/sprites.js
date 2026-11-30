@@ -137,6 +137,9 @@ const SpritesJuego=(()=>{
     g.generateTexture('obj_bandera',44,44);g.destroy();
   }
   function fondo(s,tema){
+    const key=`jardin_${tema.suelo}_${tema.borde}_${tema.planta}`;
+    if(s.textures.exists(key))return s.add.image(0,0,key).setOrigin(0).setDepth(-3);
+
     const g=s.add.graphics().setDepth(-3),p=pincel(g);
     g.fillStyle(tema.suelo);g.fillRect(0,0,960,600);
     p.rr(20,101,920,450,22,tema.borde);p.rr(25,106,910,440,18,0xfff9f0);p.rr(31,112,898,428,15,tema.suelo);
@@ -151,7 +154,10 @@ const SpritesJuego=(()=>{
       if(i%3===0)flor(g,x+5,y-4,2.4,0xffffff);
     }
     for(const [x,y] of [[43,125],[914,125],[43,526],[914,526]]){flor(g,x,y,6,0xffffff);p.ci(x,y,1.6,0xe6b567);}
-    return g;
+    // El jardín es estático. Rasterizarlo una vez evita redibujar las baldosas cada cuadro.
+    g.generateTexture(key,960,600);
+    g.destroy();
+    return s.add.image(0,0,key).setOrigin(0).setDepth(-3);
   }
   function jardinera(s,x,y,w,h,color){
     const g=s.add.graphics().setDepth(3),p=pincel(g),left=x-w/2,top=y-h/2;
